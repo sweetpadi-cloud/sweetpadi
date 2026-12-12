@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWEET PADI — Pastelería Artesanal, Pedidos y Obrador</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Fraunces', 'Georgia', 'serif']
+          },
+          colors: {
+            brand: {
+              50: '#fdf7f3',
+              100: '#faece2',
+              200: '#f3d4c0',
+              500: '#c86d44',
+              600: '#b35730',
+              700: '#944424',
+              800: '#783820',
+              900: '#62301d'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #fbf7f4;
+      color: #292524;
+    }
+    .glass-nav {
+      background: rgba(251, 247, 244, 0.92);
+      backdrop-filter: blur(10px);
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.18); opacity: 0; }
+      100% { transform: scale(1.18); opacity: 0; }
+    }
+    .voice-ring {
+      animation: pulseRing 1.8s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- Contenedor de avisos no bloqueantes -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Cabecera principal -->
+  <header class="sticky top-0 z-30 glass-nav border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button type="button" id="brand-home-btn" class="flex items-center gap-3 text-left cursor-pointer group">
+        <div class="w-10 h-10 rounded-2xl bg-brand-700 text-white flex items-center justify-center font-display font-bold text-lg shadow-sm group-hover:bg-brand-800 transition">
+          SP
+        </div>
+        <div>
+          <span id="header-business-name" class="block font-display font-bold text-lg sm:text-xl text-stone-900 leading-tight">
+            SWEET PADI
+          </span>
+          <span id="header-business-subtitle" class="block text-xs text-stone-500">
+            Pastelería Artesanal · Obrador &amp; Pedidos
+          </span>
+        </div>
+      </button>
+
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button type="button" data-nav="home" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-700 hover:bg-stone-200/70 transition cursor-pointer">
+          Portada
+        </button>
+        <button type="button" data-nav="web-order" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-700 hover:bg-stone-200/70 transition cursor-pointer">
+          Hacer Pedido Web
+        </button>
+        <button type="button" data-nav="voice-agent" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-100 text-brand-900 hover:bg-brand-200 transition cursor-pointer">
+          Agente Telefónico
+        </button>
+        <button type="button" data-nav="owner-app" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-900 text-white hover:bg-stone-800 transition cursor-pointer">
+          App Obrador
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+
+    <!-- SECCIÓN 1: PORTADA SUAVE DE OBRADOR Y PASTELERÍA -->
+    <section id="section-home" class="space-y-8">
+      <div class="relative overflow-hidden rounded-3xl border border-stone-200/90 bg-white shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6 p-6 sm:p-10 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-800 border border-brand-200/70">
+              Obrador propio · Elaboración diaria
+            </span>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-stone-900 leading-[1.12]">
+              Tartas y dulces artesanos hechos con calma en nuestro obrador
+            </h1>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+              Preparamos cada encargo al momento con ingredientes naturales, mantequilla fresca y recetas tradicionales. Pide cómodamente desde la web, habla con nuestro agente de voz o gestiona el obrador.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" id="cta-web-order" class="px-5 py-3 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                Hacer Pedido Web
+              </button>
+              <button type="button" id="cta-voice-agent" class="px-5 py-3 rounded-2xl bg-brand-100 hover:bg-brand-200 text-brand-900 font-semibold text-sm transition cursor-pointer">
+                Agente Telefónico
+              </button>
+              <button type="button" id="cta-owner-app" class="px-5 py-3 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm transition cursor-pointer">
+                App Obrador
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 relative h-72 sm:h-96 lg:h-full min-h-[320px] bg-stone-100">
+            <img
+              src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=1200&q=80"
+              alt="Vitrina y obrador de pastelería artesanal con dulces y tartas"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x650/f5ebe0/5c3a21?text=Obrador+y+Pasteleria+Artesanal';"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/35 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-2xl px-4 py-3 border border-white/70 shadow-sm flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-700">Vitrina &amp; Obrador</p>
+                <p class="text-xs sm:text-sm text-stone-700">Tartas por encargo, porciones del día y recogida puntual.</p>
+              </div>
+              <span class="text-xs font-semibold text-stone-500 whitespace-nowrap">Lun–Dom</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carta destacada en portada -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-stone-900">Especialidades del obrador</h2>
+            <p class="text-sm text-stone-500">Elige tu tarta o dulce y haz tu pedido en pocos pasos.</p>
+          </div>
+          <button type="button" data-nav="web-order" class="text-sm font-semibold text-brand-700 hover:text-brand-800 cursor-pointer">
+            Ver toda la carta →
+          </button>
+        </div>
+        <div id="home-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: HACER PEDIDO WEB -->
+    <section id="section-web-order" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">Hacer Pedido Web</h2>
+          <p class="text-sm text-stone-500">Completa tus datos, selecciona tus tartas y envía el encargo directamente al obrador.</p>
+        </div>
+        <button type="button" data-nav="home" class="px-4 py-2 rounded-xl border border-stone-300 text-stone-700 text-sm font-semibold hover:bg-stone-100 cursor-pointer">
+          ← Volver a portada
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Selección de productos -->
+          <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-lg text-stone-900">1. Elige tus tartas o dulces</h3>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <select id="web-product-select" class="flex-1 rounded-2xl border border-stone-300 px-4 py-3 text-sm bg-stone-50 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+              <input id="web-product-qty" type="number" min="1" max="20" value="1" class="w-full sm:w-24 rounded-2xl border border-stone-300 px-4 py-3 text-sm bg-stone-50 text-center focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <button type="button" id="btn-web-add-item" class="px-5 py-3 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm cursor-pointer">
+                + Añadir
+              </button>
+            </div>
+
+            <div id="web-cart-list" class="divide-y divide-stone-100 pt-2"></div>
+          </div>
+
+          <!-- Datos del cliente y entrega -->
+          <form id="web-order-form" class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-lg text-stone-900">2. Tus datos y entrega</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">DNI / NIE *</label>
+                <div class="flex gap-2">
+                  <input id="web-dni" type="text" required placeholder="12345678A" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                  <button type="button" id="btn-web-lookup-dni" class="px-3 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold whitespace-nowrap cursor-pointer">
+                    Buscar
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Nombre y apellidos *</label>
+                <input id="web-name" type="text" required placeholder="Elena Navarro" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Teléfono *</label>
+                <input id="web-phone" type="tel" required placeholder="612345678" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Correo electrónico</label>
+                <input id="web-email" type="email" placeholder="elena@correo.com" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Tipo de entrega</label>
+                <select id="web-delivery-type" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <option value="Recogida en tienda">Recogida en tienda (0,00 €)</option>
+                  <option value="Envío a domicilio">Envío a domicilio (+4,50 €)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Fecha y hora de recogida/entrega</label>
+                <input id="web-datetime" type="text" placeholder="Mañana a las 12:00" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+
+            <div id="web-address-wrap" class="hidden">
+              <label class="block text-xs font-semibold text-stone-600 mb-1">Dirección completa de entrega</label>
+              <input id="web-address" type="text" placeholder="Calle Mayor 14, 2º B" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Forma de pago</label>
+                <select id="web-payment" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <option value="Efectivo">Efectivo</option>
+                  <option value="Bizum">Bizum</option>
+                  <option value="Tarjeta">Tarjeta</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Notas para el obrador</label>
+                <input id="web-notes" type="text" placeholder="Dedicatoria, sin frutos secos..." class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-sm transition cursor-pointer">
+              Confirmar y enviar pedido al obrador
+            </button>
+          </form>
+        </div>
+
+        <!-- Resumen lateral -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-4 sticky top-24">
+            <h3 class="font-bold text-lg text-stone-900">Resumen del pedido</h3>
+            <div id="web-summary-box" class="space-y-2 text-sm text-stone-700"></div>
+            <div class="border-t border-stone-200 pt-3 space-y-1.5 text-sm">
+              <div class="flex justify-between">
+                <span class="text-stone-500">Subtotal tartas</span>
+                <span id="web-subtotal" class="font-semibold">0,00 €</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-stone-500">Entrega</span>
+                <span id="web-delivery-cost" class="font-semibold">0,00 €</span>
+              </div>
+              <div class="flex justify-between text-base font-extrabold text-stone-900 pt-1">
+                <span>Total</span>
+                <span id="web-total">0,00 €</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: AGENTE TELEFÓNICO POR VOZ -->
+    <section id="section-voice-agent" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">Agente Telefónico SWEET PADI</h2>
+          <p class="text-sm text-stone-500">Haz tu pedido hablando paso a paso: tartas, DNI, nombre, teléfono, correo, entrega, fecha, pago y confirmación.</p>
+        </div>
+        <button type="button" id="btn-voice-exit-top" class="px-4 py-2 rounded-xl border border-stone-300 text-stone-700 text-sm font-semibold hover:bg-stone-100 cursor-pointer">
+          ← Colgar y salir
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Consola de llamada -->
+        <div class="lg:col-span-6 bg-white rounded-3xl border border-stone-200 p-6 shadow-sm flex flex-col items-center text-center space-y-5">
+          <div class="relative flex items-center justify-center w-24 h-24">
+            <span id="voice-pulse-ring" class="hidden absolute inset-0 rounded-full bg-brand-400 voice-ring"></span>
+            <button type="button" id="btn-toggle-call" class="relative z-10 w-24 h-24 rounded-full bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm shadow-md transition flex flex-col items-center justify-center gap-1 cursor-pointer">
+              <span class="text-2xl">📞</span>
+              <span id="call-btn-label">Llamar ahora</span>
+            </button>
+          </div>
+
+          <div>
+            <p id="voice-status-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700">
+              Llamada en espera
+            </p>
+            <p id="voice-agent-message" class="mt-3 text-base sm:text-lg font-medium text-stone-900 leading-relaxed min-h-[3.5rem]">
+              Pulsa «Llamar ahora» para empezar a dictar tu pedido. Si algo se entiende mal, al final podrás corregir cualquier dato.
+            </p>
+          </div>
+
+          <div class="w-full rounded-2xl bg-stone-50 border border-stone-200/80 p-3.5 text-left space-y-1">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Última transcripción detectada</p>
+            <p id="voice-last-transcript" class="text-sm text-stone-700 italic">—</p>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2 w-full">
+            <button type="button" id="btn-voice-listen-again" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold cursor-pointer">
+              🔊 Repetir pregunta
+            </button>
+            <button type="button" id="btn-voice-read-menu" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-900 text-xs font-semibold cursor-pointer">
+              🍰 Leer tartas
+            </button>
+            <button type="button" id="btn-voice-hangup" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-semibold cursor-pointer">
+              Colgar
+            </button>
+          </div>
+
+          <!-- Apoyo rápido por texto por si el micrófono no está disponible o falla en algún turno -->
+          <div class="w-full pt-3 border-t border-stone-100 text-left space-y-2">
+            <label for="voice-fallback-input" class="block text-xs font-semibold text-stone-500">
+              Apoyo rápido por teclado (si el micrófono no capta un dato):
+            </label>
+            <div class="flex gap-2">
+              <input id="voice-fallback-input" type="text" placeholder="Escribe aquí tu respuesta y pulsa Enviar..." class="flex-1 rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <button type="button" id="btn-voice-send-text" class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold cursor-pointer">
+                Enviar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ficha en vivo + acciones de Guardar y Enviar Correo -->
+        <div class="lg:col-span-6 bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-stone-900 text-base sm:text-lg">Ficha de tu pedido en curso</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="voice-live-total" class="font-extrabold text-brand-800 text-lg">0,00 €</span>
+              <button type="button" id="btn-voice-save-now" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+                💾 Guardar Pedido y Cliente
+              </button>
+              <button type="button" id="btn-voice-send-email" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold cursor-pointer">
+                ✉️ Enviar Correo
+              </button>
+            </div>
+          </div>
+
+          <div id="voice-summary-list" class="space-y-2 text-sm text-stone-800"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: APP OBRADOR -->
+    <section id="section-owner-app" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">App Obrador</h2>
+          <p class="text-sm text-stone-500">Revisa pedidos, fichas de clientes y ajusta los productos de la carta.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-owner-logout" class="hidden px-4 py-2 rounded-xl border border-stone-300 text-stone-700 text-sm font-semibold hover:bg-stone-100 cursor-pointer">
+            Cerrar sesión
+          </button>
+          <button type="button" data-nav="home" class="px-4 py-2 rounded-xl border border-stone-300 text-stone-700 text-sm font-semibold hover:bg-stone-100 cursor-pointer">
+            ← Portada
+          </button>
+        </div>
+      </div>
+
+      <!-- Acceso al obrador -->
+      <div id="owner-login-card" class="max-w-md mx-auto bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
+        <h3 class="font-bold text-lg text-stone-900">Acceso al panel del obrador</h3>
+        <p class="text-xs text-stone-500">Introduce las credenciales autorizadas del obrador para gestionar pedidos, clientes y carta.</p>
+        <form id="owner-login-form" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Correo del obrador</label>
+            <input id="owner-email" type="email" value="" autocomplete="username" placeholder="correo@obrador.com" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Contraseña</label>
+            <input id="owner-password" type="password" value="" autocomplete="current-password" placeholder="••••••••" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm cursor-pointer">
+            Entrar al Obrador
+          </button>
+        </form>
+      </div>
+
+      <!-- Panel autenticado del obrador -->
+      <div id="owner-dashboard" class="hidden space-y-6">
+        <div class="flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+          <button type="button" data-owner-tab="orders" class="owner-tab px-4 py-2 rounded-xl text-sm font-bold bg-brand-700 text-white cursor-pointer">
+            Pedidos
+          </button>
+          <button type="button" data-owner-tab="customers" class="owner-tab px-4 py-2 rounded-xl text-sm font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer">
+            Clientes
+          </button>
+          <button type="button" data-owner-tab="catalog" class="owner-tab px-4 py-2 rounded-xl text-sm font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer">
+            Carta y Obrador
+          </button>
+        </div>
+
+        <div id="owner-tab-orders" class="space-y-4"></div>
+        <div id="owner-tab-customers" class="hidden space-y-4"></div>
+        <div id="owner-tab-catalog" class="hidden space-y-6"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200/80 bg-white py-6 text-center text-xs text-stone-500">
+    <span id="footer-business-name">SWEET PADI</span> · Pastelería Artesanal
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'sweet_padi_state_v3';
+
+    const DEFAULT_CATALOG = [
+      {
+        id: 'tarta-queso',
+        name: 'Tarta de Queso al Horno',
+        price: 26.00,
+        desc: 'Cremosa por dentro y ligeramente tostada, con base de galleta artesana.',
+        img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'tarta-trufa',
+        name: 'Tarta de Trufa y Chocolate',
+        price: 28.50,
+        desc: 'Bizcocho tierno de cacao puro con cobertura sedosa de trufa negra.',
+        img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'tarta-limon',
+        name: 'Tarta de Limón y Merengue',
+        price: 24.00,
+        desc: 'Crema cítrica fresca de limón natural coronada con merengue suave.',
+        img: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'caja-dulces',
+        name: 'Caja Surtida del Obrador (6 uds)',
+        price: 19.50,
+        desc: 'Selección diaria de pastelitos, pastas y dulces recién horneados.',
+        img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    const OWNER_CREDS = {
+      email: 'admin@sweetpadi.com',
+      password: 'sweetpadi123'
+    };
+
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            businessName: parsed.businessName || 'SWEET PADI',
+            businessSubtitle: parsed.businessSubtitle || 'Pastelería Artesanal · Obrador & Pedidos',
+            catalog: Array.isArray(parsed.catalog) && parsed.catalog.length ? parsed.catalog : DEFAULT_CATALOG,
+            customers: Array.isArray(parsed.customers) ? parsed.customers : [],
+            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+            ownerLoggedIn: false
+          };
+        }
+      } catch (err) {
+        console.warn('Error leyendo estado:', err);
+      }
+
+      return {
+        businessName: 'SWEET PADI',
+        businessSubtitle: 'Pastelería Artesanal · Obrador & Pedidos',
+        catalog: DEFAULT_CATALOG,
+        customers: [
+          {
+            dni: '12345678A',
+            name: 'María López',
+            phone: '611223344',
+            email: 'maria.lopez@ejemplo.com',
+            deliveryType: 'Recogida en tienda',
+            address: '',
+            payment: 'Bizum'
+          }
+        ],
+        orders: [
+          {
+            id: 'SP-1001',
+            createdAt: new Date().toLocaleString('es-ES'),
+            source: 'Web',
+            customerName: 'María López',
+            dni: '12345678A',
+            phone: '611223344',
+            email: 'maria.lopez@ejemplo.com',
+            deliveryType: 'Recogida en tienda',
+            address: '',
+            datetime: 'Hoy a las 18:00',
+            payment: 'Bizum',
+            notes: 'Con vela de cumpleaños',
+            items: [{ id: 'tarta-queso', name: 'Tarta de Queso al Horno', qty: 1, price: 26.00 }],
+            total: 26.00,
+            status: 'Pendiente'
+          }
+        ],
+        ownerLoggedIn: false
+      };
+    }
+
+    const appState = loadInitialState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          businessName: appState.businessName,
+          businessSubtitle: appState.businessSubtitle,
+          catalog: appState.catalog,
+          customers: appState.customers,
+          orders: appState.orders
+        }));
+      } catch (err) {
+        console.warn('No se pudo guardar en localStorage:', err);
+      }
+    }
+
+    function formatEuro(val) {
+      return Number(val || 0).toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-700 text-white',
+        warn: 'bg-amber-700 text-white',
+        error: 'bg-rose-700 text-white',
+        info: 'bg-stone-900 text-white'
+      };
+      el.className = `px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function normalizeDni(raw) {
+      return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').trim();
+    }
+
+    function upsertCustomerAndOrder(orderInput) {
+      const dniClean = normalizeDni(orderInput.dni) || ('SIN-' + Date.now().toString().slice(-5));
+      const existingIdx = appState.customers.findIndex(c => normalizeDni(c.dni) === dniClean);
+
+      const customerRecord = {
+        dni: dniClean,
+        name: (orderInput.customerName || 'Cliente').trim(),
+        phone: (orderInput.phone || '').trim(),
+        email: (orderInput.email || '').trim(),
+        deliveryType: orderInput.deliveryType || 'Recogida en tienda',
+        address: (orderInput.address || '').trim(),
+        payment: orderInput.payment || 'Efectivo'
+      };
+
+      if (existingIdx >= 0) {
+        appState.customers[existingIdx] = {
+          ...appState.customers[existingIdx],
+          ...customerRecord,
+          name: customerRecord.name !== 'Cliente' ? customerRecord.name : appState.customers[existingIdx].name,
+          phone: customerRecord.phone || appState.customers[existingIdx].phone,
+          email: customerRecord.email || appState.customers[existingIdx].email,
+          address: customerRecord.address || appState.customers[existingIdx].address
+        };
+      } else {
+        appState.customers.unshift(customerRecord);
+      }
+
+      const orderRecord = {
+        id: 'SP-' + Math.floor(1000 + Math.random() * 9000),
+        createdAt: new Date().toLocaleString('es-ES'),
+        source: orderInput.source || 'Web',
+        customerName: customerRecord.name,
+        dni: dniClean,
+        phone: customerRecord.phone,
+        email: customerRecord.email,
+        deliveryType: customerRecord.deliveryType,
+        address: customerRecord.address,
+        datetime: orderInput.datetime || 'Por concretar',
+        payment: customerRecord.payment,
+        notes: orderInput.notes || '',
+        items: Array.isArray(orderInput.items) ? orderInput.items : [],
+        total: Number(orderInput.total || 0),
+        status: 'Pendiente'
+      };
+
+      appState.orders.unshift(orderRecord);
+      saveState();
+      renderOwnerDashboard();
+      return orderRecord;
+    }
+
+    /* ---------------- NAVEGACIÓN ---------------- */
+    function showSection(sectionId) {
+      try {
+        if (sectionId !== 'voice-agent') {
+          stopVoiceCallSilent();
+        }
+        const sections = ['home', 'web-order', 'voice-agent', 'owner-app'];
+        sections.forEach(id => {
+          const el = document.getElementById('section-' + id);
+          if (el) el.classList.toggle('hidden', id !== sectionId);
+        });
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.getAttribute('data-nav') === sectionId;
+          btn.classList.toggle('ring-2', active);
+          btn.classList.toggle('ring-brand-500', active);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    /* ---------------- RENDERIZADO DE PORTADA Y PEDIDO WEB ---------------- */
+    let webCart = [];
+
+    function renderBranding() {
+      document.getElementById('header-business-name').textContent = appState.businessName;
+      document.getElementById('header-business-subtitle').textContent = appState.businessSubtitle;
+      document.getElementById('footer-business-name').textContent = appState.businessName;
+      document.title = `${appState.businessName} — Pastelería Artesanal, Pedidos y Obrador`;
+    }
+
+    function renderHomeCatalog() {
+      const grid = document.getElementById('home-catalog-grid');
+      if (!grid) return;
+      grid.innerHTML = appState.catalog.map(prod => `
+        <article class="bg-white rounded-3xl border border-stone-200/90 overflow-hidden shadow-sm flex flex-col">
+          <div class="h-44 bg-stone-100 overflow-hidden">
+            <img
+              src="${prod.img}"
+              alt="${prod.name}"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x400/f5ebe0/5c3a21?text=${encodeURIComponent(prod.name)}';"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-stone-900 text-base leading-snug">${prod.name}</h3>
+                <span class="font-extrabold text-brand-800 text-sm whitespace-nowrap">${formatEuro(prod.price)}</span>
+              </div>
+              <p class="text-xs text-stone-500 mt-1 line-clamp-2">${prod.desc || ''}</p>
+            </div>
+            <button type="button" onclick="quickAddToWebOrder('${prod.id}')" class="w-full py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-900 font-semibold text-xs transition cursor-pointer">
+              Pedir en Web
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderWebProductSelect() {
+      const select = document.getElementById('web-product-select');
+      if (!select) return;
+      select.innerHTML = appState.catalog.map(p =>
+        `<option value="${p.id}">${p.name} — ${formatEuro(p.price)}</option>`
+      ).join('');
+    }
+
+    function quickAddToWebOrder(prodId) {
+      addWebItem(prodId, 1);
+      showSection('web-order');
+      showToast('Producto añadido a tu pedido web', 'success');
+    }
+
+    function addWebItem(prodId, qty) {
+      const prod = appState.catalog.find(p => p.id === prodId);
+      if (!prod) return;
+      const safeQty = Math.max(1, parseInt(qty, 10) || 1);
+      const existing = webCart.find(i => i.id === prod.id);
+      if (existing) {
+        existing.qty += safeQty;
+      } else {
+        webCart.push({ id: prod.id, name: prod.name, price: Number(prod.price), qty: safeQty });
+      }
+      renderWebCart();
+    }
+
+    function changeWebQty(idx, delta) {
+      if (!webCart[idx]) return;
+      webCart[idx].qty += delta;
+      if (webCart[idx].qty <= 0) webCart.splice(idx, 1);
+      renderWebCart();
+    }
+
+    function renderWebCart() {
+      const list = document.getElementById('web-cart-list');
+      const summary = document.getElementById('web-summary-box');
+      const deliveryType = document.getElementById('web-delivery-type')?.value || 'Recogida en tienda';
+      const deliveryCost = deliveryType === 'Envío a domicilio' && webCart.length > 0 ? 4.50 : 0;
+
+      if (!webCart.length) {
+        list.innerHTML = `<p class="text-sm text-stone-400 py-4 text-center">Aún no has añadido tartas al pedido.</p>`;
+        summary.innerHTML = `<p class="text-stone-400 italic">Añade al menos una tarta para ver el resumen.</p>`;
+      } else {
+        list.innerHTML = webCart.map((item, idx) => `
+          <div class="py-3 flex items-center justify-between gap-3">
+            <div>
+              <p class="font-semibold text-sm text-stone-900">${item.name}</p>
+              <p class="text-xs text-stone-500">${formatEuro(item.price)} ud.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="changeWebQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold text-sm cursor-pointer">-</button>
+              <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
+              <button type="button" onclick="changeWebQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold text-sm cursor-pointer">+</button>
+              <span class="ml-2 font-bold text-sm text-stone-900 w-16 text-right">${formatEuro(item.price * item.qty)}</span>
+            </div>
+          </div>
+        `).join('');
+
+        summary.innerHTML = webCart.map(item =>
+          `<div class="flex justify-between"><span>${item.qty}x ${item.name}</span><span class="font-semibold">${formatEuro(item.price * item.qty)}</span></div>`
+        ).join('');
+      }
+
+      const subtotal = webCart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const total = subtotal + deliveryCost;
+
+      document.getElementById('web-subtotal').textContent = formatEuro(subtotal);
+      document.getElementById('web-delivery-cost').textContent = formatEuro(deliveryCost);
+      document.getElementById('web-total').textContent = formatEuro(total);
+    }
+
+    /* ---------------- AGENTE TELEFÓNICO POR VOZ (SIN BUCLES Y CON CORRECCIÓN CAMPO A CAMPO) ---------------- */
+    const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    let recognition = null;
+    let callActive = false;
+    let isAgentSpeaking = false;
+    let lastSpokenText = '';
+    let speakingGuardTimer = null;
+    let listenRestartTimer = null;
+
+    // Pasos posibles del flujo:
+    // 'cakes', 'more_cakes', 'dni', 'name', 'phone', 'email', 'delivery', 'address', 'datetime', 'payment', 'confirm', 'choose_field', 'edit_field'
+    let voiceStep = 'cakes';
+    let editingField = null;
+    let returnAfterEdit = 'confirm'; // 'confirm' = volver a preguntar confirmación; 'brief' = preguntar brevemente si desea corregir algo más o confirmar
+
+    let voiceDraft = {
+      items: [],
+      dni: '',
+      name: '',
+      phone: '',
+      email: '',
+      deliveryType: 'Recogida en tienda',
+      address: '',
+      datetime: '',
+      payment: 'Efectivo'
+    };
+
+    function resetVoiceDraft() {
+      voiceDraft = {
+        items: [],
+        dni: '',
+        name: '',
+        phone: '',
+        email: '',
+        deliveryType: 'Recogida en tienda',
+        address: '',
+        datetime: '',
+        payment: 'Efectivo'
+      };
+      voiceStep = 'cakes';
+      editingField = null;
+      returnAfterEdit = 'confirm';
+      lastSpokenText = '';
+      renderVoiceSummary();
+    }
+
+    function getVoiceTotal() {
+      return voiceDraft.items.reduce((sum, i) => sum + i.price * i.qty, 0);
+    }
+
+    function renderVoiceSummary() {
+      const list = document.getElementById('voice-summary-list');
+      const totalEl = document.getElementById('voice-live-total');
+      if (!list || !totalEl) return;
+
+      totalEl.textContent = formatEuro(getVoiceTotal());
+
+      const cakesText = voiceDraft.items.length
+        ? voiceDraft.items.map(i => `${i.qty}x ${i.name} (${formatEuro(i.price * i.qty)})`).join(', ')
+        : 'Sin tartas aún';
+
+      const rows = [
+        { key: 'cakes', label: 'Tartas', val: cakesText },
+        { key: 'dni', label: 'DNI / NIE', val: voiceDraft.dni || 'Pendiente' },
+        { key: 'name', label: 'Nombre', val: voiceDraft.name || 'Pendiente' },
+        { key: 'phone', label: 'Teléfono', val: voiceDraft.phone || 'Pendiente' },
+        { key: 'email', label: 'Correo', val: voiceDraft.email || 'No indicado' },
+        { key: 'delivery', label: 'Entrega', val: voiceDraft.deliveryType + (voiceDraft.address ? ` (${voiceDraft.address})` : '') },
+        { key: 'datetime', label: 'Fecha y hora', val: voiceDraft.datetime || 'Pendiente' },
+        { key: 'payment', label: 'Pago', val: voiceDraft.payment || 'Efectivo' }
+      ];
+
+      list.innerHTML = rows.map(r => `
+        <div class="flex items-center justify-between gap-2 py-2 px-3 rounded-2xl bg-stone-50 border border-stone-200/70">
+          <div class="min-w-0">
+            <span class="text-xs font-bold text-stone-500 uppercase tracking-wide">${r.label}:</span>
+            <span class="ml-1.5 font-medium text-stone-900 break-words">${r.val}</span>
+          </div>
+          <button type="button" onclick="startManualFieldEdit('${r.key}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-stone-200 text-xs font-semibold text-brand-800 shrink-0 cursor-pointer">
+            ✏️ Corregir
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function startManualFieldEdit(fieldKey) {
+      if (!callActive) {
+        startVoiceCall(true);
+      }
+      editingField = fieldKey;
+      returnAfterEdit = 'brief';
+      voiceStep = 'edit_field';
+      askForField(fieldKey);
+    }
+
+    function askForField(fieldKey) {
+      const prompts = {
+        cakes: '¿Qué tarta o dulce quieres pedir? Puedes decirme el nombre y la cantidad.',
+        dni: '¿Cuál es tu DNI o NIE?',
+        name: '¿Cuál es tu nombre y apellidos?',
+        phone: '¿Qué número de teléfono te viene bien?',
+        email: '¿Cuál es tu correo electrónico? Si no tienes o no quieres darlo, dime "no tengo".',
+        delivery: '¿Prefieres recogida en tienda o envío a domicilio?',
+        address: '¿Cuál es la dirección completa de entrega?',
+        datetime: '¿Para qué fecha y hora quieres el pedido?',
+        payment: '¿Cómo quieres pagar: en efectivo, por Bizum o con tarjeta?'
+      };
+      speakAgentReply(prompts[fieldKey] || 'Dime qué dato quieres indicar.');
+    }
+
+    function clearSpeechTimers() {
+      if (speakingGuardTimer) {
+        clearTimeout(speakingGuardTimer);
+        speakingGuardTimer = null;
+      }
+      if (listenRestartTimer) {
+        clearTimeout(listenRestartTimer);
+        listenRestartTimer = null;
+      }
+    }
+
+    function stopRecognitionSafe() {
+      if (listenRestartTimer) {
+        clearTimeout(listenRestartTimer);
+        listenRestartTimer = null;
+      }
+      if (recognition) {
+        try {
+          recognition.onresult = null;
+          recognition.onerror = null;
+          recognition.onend = null;
+          recognition.stop();
+        } catch (e) {}
+      }
+    }
+
+    function startListeningSafe() {
+      if (!callActive || isAgentSpeaking) return;
+      if (!SpeechRecognitionAPI) {
+        document.getElementById('voice-status-badge').textContent = 'Modo escritura activo';
+        return;
+      }
+
+      stopRecognitionSafe();
+      recognition = new SpeechRecognitionAPI();
+      recognition.lang = 'es-ES';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        if (!callActive || isAgentSpeaking) return;
+        document.getElementById('voice-status-badge').textContent = '🎙️ Escuchando...';
+        document.getElementById('voice-status-badge').className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      };
+
+      recognition.onresult = (event) => {
+        if (!callActive || isAgentSpeaking) return;
+        const transcript = event.results?.[0]?.[0]?.transcript?.trim() || '';
+        if (!transcript) return;
+        handleIncomingUtterance(transcript);
+      };
+
+      recognition.onerror = (event) => {
+        if (!callActive) return;
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          document.getElementById('voice-status-badge').textContent = 'Micrófono sin permiso (usa teclado)';
+          document.getElementById('voice-status-badge').className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+          return;
+        }
+        listenRestartTimer = setTimeout(() => startListeningSafe(), 700);
+      };
+
+      recognition.onend = () => {
+        if (!callActive || isAgentSpeaking) return;
+        listenRestartTimer = setTimeout(() => startListeningSafe(), 450);
+      };
+
+      try {
+        recognition.start();
+      } catch (e) {
+        listenRestartTimer = setTimeout(() => startListeningSafe(), 700);
+      }
+    }
+
+    function finishSpeakingAndListen(onDone) {
+      clearSpeechTimers();
+      isAgentSpeaking = false;
+      document.getElementById('voice-pulse-ring').classList.add('hidden');
+      if (typeof onDone === 'function') {
+        onDone();
+      }
+      if (callActive) {
+        // Margen anti-eco para que el micrófono no capte el final del altavoz
+        listenRestartTimer = setTimeout(() => startListeningSafe(), 650);
+      }
+    }
+
+    function speakAgentReply(text, onDone) {
+      clearSpeechTimers();
+      stopRecognitionSafe();
+      isAgentSpeaking = true;
+      lastSpokenText = text;
+
+      document.getElementById('voice-agent-message').textContent = text;
+      document.getElementById('voice-status-badge').textContent = '🔊 Agente hablando...';
+      document.getElementById('voice-status-badge').className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-900';
+      document.getElementById('voice-pulse-ring').classList.remove('hidden');
+
+      // Respaldo por si el navegador bloquea o silencia speechSynthesis
+      const estimatedMs = Math.min(7000, Math.max(2200, text.length * 55));
+      speakingGuardTimer = setTimeout(() => {
+        if (isAgentSpeaking) {
+          finishSpeakingAndListen(onDone);
+        }
+      }, estimatedMs);
+
+      if (!('speechSynthesis' in window)) {
+        finishSpeakingAndListen(onDone);
+        return;
+      }
+
+      try {
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+        }
+        setTimeout(() => {
+          if (!isAgentSpeaking) return;
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'es-ES';
+          utter.rate = 1.0;
+          utter.onend = () => {
+            if (isAgentSpeaking) finishSpeakingAndListen(onDone);
+          };
+          utter.onerror = () => {
+            if (isAgentSpeaking) finishSpeakingAndListen(onDone);
+          };
+          window.speechSynthesis.speak(utter);
+        }, 120);
+      } catch (e) {
+        finishSpeakingAndListen(onDone);
+      }
+    }
+
+    function isLikelySpeakerEcho(utterance) {
+      const cleanU = utterance.toLowerCase().replace(/[^a-z0-9áéíóúüñ ]/g, '').trim();
+      const cleanS = lastSpokenText.toLowerCase().replace(/[^a-z0-9áéíóúüñ ]/g, '').trim();
+      if (!cleanU || !cleanS) return false;
+      if (cleanU.length >= 6 && cleanS.includes(cleanU)) return true;
+      const wordsU = cleanU.split(/\s+/).filter(w => w.length > 3);
+      if (wordsU.length >= 3) {
+        const matched = wordsU.filter(w => cleanS.includes(w)).length;
+        if (matched / wordsU.length >= 0.85) return true;
+      }
+      return false;
+    }
+
+    function parseQuantityFromText(lower) {
+      const numWords = {
+        'una': 1, 'uno': 1, 'un': 1,
+        'dos': 2,
+        'tres': 3,
+        'cuatro': 4,
+        'cinco': 5,
+        'seis': 6
+      };
+      const digitMatch = lower.match(/\b([1-9])\b/);
+      if (digitMatch) return parseInt(digitMatch[1], 10);
+      for (const [word, val] of Object.entries(numWords)) {
+        if (new RegExp(`\\b${word}\\b`).test(lower)) return val;
+      }
+      return 1;
+    }
+
+    function findCatalogMatch(lower) {
+      for (const item of appState.catalog) {
+        const nameLower = item.name.toLowerCase();
+        if (lower.includes(nameLower)) return item;
+        const keywords = nameLower
+          .replace(/\b(de|la|el|los|las|al|con|y|ud|uds)\b/g, '')
+          .split(/\s+/)
+          .filter(w => w.length >= 4);
+        if (keywords.length && keywords.some(k => lower.includes(k))) {
+          return item;
+        }
+      }
+      return null;
+    }
+
+    function addCakeToVoiceDraft(prod, qty) {
+      const existing = voiceDraft.items.find(i => i.id === prod.id);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        voiceDraft.items.push({ id: prod.id, name: prod.name, price: Number(prod.price), qty });
+      }
+      renderVoiceSummary();
+    }
+
+    function parseSpokenEmail(raw) {
+      let s = String(raw || '').toLowerCase().trim();
+      if (/\b(no tengo|ninguno|sin correo|no quiero|pasar)\b/.test(s)) return 'Sin correo';
+      s = s
+        .replace(/\s+arroba\s+/g, '@')
+        .replace(/\s+punto\s+/g, '.')
+        .replace(/\s+gmail\s+com\b/g, '@gmail.com')
+        .replace(/\s+hotmail\s+com\b/g, '@hotmail.com')
+        .replace(/\s+outlook\s+com\b/g, '@outlook.com')
+        .replace(/\s+yahoo\s+com\b/g, '@yahoo.com')
+        .replace(/\s+yahoo\s+es\b/g, '@yahoo.es')
+        .replace(/\s+/g, '');
+      return s;
+    }
+
+    function applyFieldValue(fieldKey, rawText) {
+      const text = String(rawText || '').trim();
+      const lower = text.toLowerCase();
+
+      switch (fieldKey) {
+        case 'cakes': {
+          const prod = findCatalogMatch(lower);
+          if (!prod) return false;
+          const qty = parseQuantityFromText(lower);
+          addCakeToVoiceDraft(prod, qty);
+          return true;
+        }
+        case 'dni': {
+          const cleaned = normalizeDni(text);
+          if (cleaned.length < 5) return false;
+          voiceDraft.dni = cleaned;
+          const known = appState.customers.find(c => normalizeDni(c.dni) === cleaned);
+          if (known) {
+            if (!voiceDraft.name) voiceDraft.name = known.name || '';
+            if (!voiceDraft.phone) voiceDraft.phone = known.phone || '';
+            if (!voiceDraft.email) voiceDraft.email = known.email || '';
+            if (known.address) voiceDraft.address = known.address;
+          }
+          renderVoiceSummary();
+          return true;
+        }
+        case 'name': {
+          if (text.length < 2) return false;
+          voiceDraft.name = text;
+          renderVoiceSummary();
+          return true;
+        }
+        case 'phone': {
+          const digits = text.replace(/\D/g, '');
+          if (digits.length < 6) return false;
+          voiceDraft.phone = digits;
+          renderVoiceSummary();
+          return true;
+        }
+        case 'email': {
+          const parsedEmail = parseSpokenEmail(text);
+          if (!parsedEmail) return false;
+          voiceDraft.email = parsedEmail;
+          renderVoiceSummary();
+          return true;
+        }
+        case 'delivery': {
+          if (/domicilio|casa|envío|envio|llevar|dirección|direccion/.test(lower)) {
+            voiceDraft.deliveryType = 'Envío a domicilio';
+            renderVoiceSummary();
+            return true;
+          }
+          if (/tienda|recoger|recogida|local|obrador|pasar/.test(lower)) {
+            voiceDraft.deliveryType = 'Recogida en tienda';
+            voiceDraft.address = '';
+            renderVoiceSummary();
+            return true;
+          }
+          return false;
+        }
+        case 'address': {
+          if (text.length < 4) return false;
+          voiceDraft.address = text;
+          renderVoiceSummary();
+          return true;
+        }
+        case 'datetime': {
+          if (text.length < 2) return false;
+          voiceDraft.datetime = text;
+          renderVoiceSummary();
+          return true;
+        }
+        case 'payment': {
+          if (/bizum/.test(lower)) {
+            voiceDraft.payment = 'Bizum';
+            renderVoiceSummary();
+            return true;
+          }
+          if (/tarjeta|visa|mastercard|datáfono|datafono/.test(lower)) {
+            voiceDraft.payment = 'Tarjeta';
+            renderVoiceSummary();
+            return true;
+          }
+          if (/efectivo|metálico|metalico|dinero|contado/.test(lower)) {
+            voiceDraft.payment = 'Efectivo';
+            renderVoiceSummary();
+            return true;
+          }
+          return false;
+        }
+        default:
+          return false;
+      }
+    }
+
+    function advanceAfterField(currentField) {
+      if (currentField === 'cakes') {
+        voiceStep = 'more_cakes';
+        speakAgentReply('Anotado. ¿Quieres añadir alguna tarta más o pasamos ya a tus datos?');
+        return;
+      }
+      if (currentField === 'dni') {
+        if (voiceDraft.name) {
+          voiceStep = 'phone';
+          speakAgentReply(`Perfecto, DNI ${voiceDraft.dni} a nombre de ${voiceDraft.name}. ¿Qué teléfono te anoto?`);
+        } else {
+          voiceStep = 'name';
+          speakAgentReply('Anotado el DNI. ¿Cuál es tu nombre y apellidos?');
+        }
+        return;
+      }
+      if (currentField === 'name') {
+        if (voiceDraft.phone) {
+          voiceStep = 'email';
+          speakAgentReply('Gracias. ¿Cuál es tu correo electrónico? Si no tienes, dime "no tengo".');
+        } else {
+          voiceStep = 'phone';
+          speakAgentReply('Gracias. ¿Cuál es tu número de teléfono?');
+        }
+        return;
+      }
+      if (currentField === 'phone') {
+        if (voiceDraft.email) {
+          voiceStep = 'delivery';
+          speakAgentReply('Anotado el teléfono. ¿Prefieres recogida en tienda o envío a domicilio?');
+        } else {
+          voiceStep = 'email';
+          speakAgentReply('Anotado el teléfono. ¿Cuál es tu correo electrónico? Si no tienes, dime "no tengo".');
+        }
+        return;
+      }
+      if (currentField === 'email') {
+        voiceStep = 'delivery';
+        speakAgentReply('Perfecto. ¿Prefieres recogida en tienda o envío a domicilio?');
+        return;
+      }
+      if (currentField === 'delivery') {
+        if (voiceDraft.deliveryType === 'Envío a domicilio' && !voiceDraft.address) {
+          voiceStep = 'address';
+          speakAgentReply('De acuerdo, envío a domicilio. ¿Cuál es la dirección completa de entrega?');
+        } else {
+          voiceStep = 'datetime';
+          speakAgentReply('¿Para qué fecha y hora quieres el pedido?');
+        }
+        return;
+      }
+      if (currentField === 'address') {
+        voiceStep = 'datetime';
+        speakAgentReply('Dirección anotada. ¿Para qué fecha y hora quieres el pedido?');
+        return;
+      }
+      if (currentField === 'datetime') {
+        voiceStep = 'payment';
+        speakAgentReply('Fecha y hora anotadas. ¿Cómo quieres pagar: en efectivo, por Bizum o con tarjeta?');
+        return;
+      }
+      if (currentField === 'payment') {
+        presentFullSummaryForConfirmation();
+      }
+    }
+
+    function presentFullSummaryForConfirmation() {
+      voiceStep = 'confirm';
+      const cakesSummary = voiceDraft.items.map(i => `${i.qty} ${i.name}`).join(' y ') || 'ninguna tarta';
+      const deliverySummary = voiceDraft.deliveryType === 'Envío a domicilio'
+        ? `envío a domicilio a ${voiceDraft.address || 'dirección pendiente'}`
+        : 'recogida en tienda';
+
+      const msg = `Resumen: ${cakesSummary}. DNI ${voiceDraft.dni || 'pendiente'}, nombre ${voiceDraft.name || 'pendiente'}, teléfono ${voiceDraft.phone || 'pendiente'}, correo ${voiceDraft.email || 'no indicado'}, ${deliverySummary}, ${voiceDraft.datetime || 'fecha pendiente'}, pago en ${voiceDraft.payment}. Total ${formatEuro(getVoiceTotal())}. ¿Está todo correcto? Di sí para guardar o no para corregir algún dato.`;
+      speakAgentReply(msg);
+    }
+
+    function detectFieldToCorrect(lower) {
+      if (/tarta|pastel|dulce|producto|pedido|cantidad/.test(lower)) return 'cakes';
+      if (/\bdni\b|\bnie\b|documento|identidad/.test(lower)) return 'dni';
+      if (/nombre|apellido|quién|quien/.test(lower)) return 'name';
+      if (/teléfono|telefono|móvil|movil|número|numero/.test(lower)) return 'phone';
+      if (/correo|email|e-mail|mail/.test(lower)) return 'email';
+      if (/dirección|direccion|domicilio|calle|recogida|entrega/.test(lower)) {
+        if (/dirección|direccion|calle/.test(lower) && voiceDraft.deliveryType === 'Envío a domicilio') return 'address';
+        return 'delivery';
+      }
+      if (/fecha|hora|día|dia|cuándo|cuando/.test(lower)) return 'datetime';
+      if (/pago|pagar|efectivo|bizum|tarjeta/.test(lower)) return 'payment';
+      return null;
+    }
+
+    function handleIncomingUtterance(rawUtterance) {
+      const utterance = String(rawUtterance || '').trim();
+      if (!utterance) return;
+      document.getElementById('voice-last-transcript').textContent = utterance;
+
+      if (isLikelySpeakerEcho(utterance)) {
+        return;
+      }
+
+      const lower = utterance.toLowerCase();
+
+      if (/colgar|adiós|adios|terminar llamada|cortar/.test(lower)) {
+        speakAgentReply('De acuerdo, colgamos. ¡Hasta pronto!', () => endVoiceCall(true));
+        return;
+      }
+
+      if (voiceStep === 'cakes') {
+        if (applyFieldValue('cakes', utterance)) {
+          advanceAfterField('cakes');
+        } else {
+          speakAgentReply('No he reconocido esa tarta. Puedes pedir, por ejemplo, Tarta de Queso al Horno, Tarta de Trufa y Chocolate, Tarta de Limón y Merengue o Caja Surtida del Obrador.');
+        }
+        return;
+      }
+
+      if (voiceStep === 'more_cakes') {
+        if (/\b(no|nada más|nada mas|ya está|ya esta|pasar|datos|continuar|siguiente)\b/.test(lower)) {
+          voiceStep = 'dni';
+          askForField('dni');
+          return;
+        }
+        if (applyFieldValue('cakes', utterance)) {
+          speakAgentReply('Añadida. ¿Quieres alguna tarta más o pasamos ya a tus datos?');
+          return;
+        }
+        if (/\b(sí|si|otra|más|mas)\b/.test(lower)) {
+          voiceStep = 'cakes';
+          askForField('cakes');
+          return;
+        }
+        speakAgentReply('Dime qué otra tarta quieres añadir o di "no" para pasar a tus datos.');
+        return;
+      }
+
+      if (['dni', 'name', 'phone', 'email', 'delivery', 'address', 'datetime', 'payment'].includes(voiceStep)) {
+        if (applyFieldValue(voiceStep, utterance)) {
+          advanceAfterField(voiceStep);
+        } else {
+          askForField(voiceStep);
+        }
+        return;
+      }
+
+      if (voiceStep === 'confirm') {
+        if (/^\s*(sí|si|vale|de acuerdo|correcto|confirmo|confirmar|guardar|guárdalo|guardalo|envíalo|envialo|ok)\b/.test(lower)) {
+          saveVoiceOrderNow();
+          return;
+        }
+        if (/^\s*(no|cambiar|corregir|mal|equivocado)\b/.test(lower)) {
+          const directField = detectFieldToCorrect(lower);
+          if (directField) {
+            editingField = directField;
+            returnAfterEdit = 'confirm';
+            voiceStep = 'edit_field';
+            askForField(directField);
+          } else {
+            voiceStep = 'choose_field';
+            speakAgentReply('¿Qué dato quieres corregir? Puedes decirme: las tartas, el DNI, el nombre, el teléfono, el correo, la entrega, la fecha o el pago.');
+          }
+          return;
+        }
+        speakAgentReply('Por favor, di "sí" para guardar el pedido o "no" para indicarme qué dato quieres corregir.');
+        return;
+      }
+
+      if (voiceStep === 'choose_field') {
+        const chosen = detectFieldToCorrect(lower);
+        if (chosen) {
+          editingField = chosen;
+          returnAfterEdit = 'confirm';
+          voiceStep = 'edit_field';
+          askForField(chosen);
+        } else {
+          speakAgentReply('No he entendido qué dato cambiar. Dime si quieres corregir las tartas, el DNI, el nombre, el teléfono, el correo, la entrega, la fecha o el pago.');
+        }
+        return;
+      }
+
+      if (voiceStep === 'edit_field') {
+        if (!editingField) {
+          voiceStep = 'confirm';
+          presentFullSummaryForConfirmation();
+          return;
+        }
+
+        if (editingField === 'cakes') {
+          if (/borrar|vaciar|limpiar|otra vez|de nuevo/.test(lower)) {
+            voiceDraft.items = [];
+            renderVoiceSummary();
+            speakAgentReply('He borrado las tartas anteriores. Dime qué tarta quieres poner ahora.');
+            return;
+          }
+          if (applyFieldValue('cakes', utterance)) {
+            const doneField = editingField;
+            editingField = null;
+            if (returnAfterEdit === 'brief') {
+              voiceStep = 'confirm';
+              speakAgentReply('Tartas actualizadas. ¿Deseas corregir algo más o confirmamos ya el pedido?');
+            } else {
+              presentFullSummaryForConfirmation();
+            }
+            return;
+          }
+          speakAgentReply('No he reconocido esa tarta. Dime el nombre de la tarta que quieres añadir o corregir.');
+          return;
+        }
+
+        if (applyFieldValue(editingField, utterance)) {
+          const extraNeedAddress = (editingField === 'delivery' && voiceDraft.deliveryType === 'Envío a domicilio' && !voiceDraft.address);
+          editingField = null;
+          if (extraNeedAddress) {
+            editingField = 'address';
+            speakAgentReply('De acuerdo, envío a domicilio. ¿Cuál es la dirección completa de entrega?');
+            return;
+          }
+          if (returnAfterEdit === 'brief') {
+            voiceStep = 'confirm';
+            speakAgentReply('Dato corregido. ¿Deseas corregir algo más o confirmamos ya el pedido?');
+          } else {
+            presentFullSummaryForConfirmation();
+          }
+        } else {
+          askForField(editingField);
+        }
+      }
+    }
+
+    function startVoiceCall(resetDraft = true) {
+      callActive = true;
+      if (resetDraft) {
+        resetVoiceDraft();
+      }
+      document.getElementById('call-btn-label').textContent = 'En llamada';
+      document.getElementById('btn-toggle-call').classList.remove('bg-brand-700', 'hover:bg-brand-800');
+      document.getElementById('btn-toggle-call').classList.add('bg-emerald-700', 'hover:bg-emerald-800');
+
+      const cakeNames = appState.catalog.map(c => c.name).join(', ');
+      voiceStep = 'cakes';
+      speakAgentReply(`Hola, te atiende el agente de ${appState.businessName}. Tenemos: ${cakeNames}. ¿Qué tarta o dulce te gustaría pedir?`);
+    }
+
+    function stopVoiceCallSilent() {
+      callActive = false;
+      isAgentSpeaking = false;
+      clearSpeechTimers();
+      stopRecognitionSafe();
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+      document.getElementById('voice-pulse-ring')?.classList.add('hidden');
+      const lbl = document.getElementById('call-btn-label');
+      const btn = document.getElementById('btn-toggle-call');
+      const badge = document.getElementById('voice-status-badge');
+      if (lbl) lbl.textContent = 'Llamar ahora';
+      if (btn) {
+        btn.classList.remove('bg-emerald-700', 'hover:bg-emerald-800');
+        btn.classList.add('bg-brand-700', 'hover:bg-brand-800');
+      }
+      if (badge) {
+        badge.textContent = 'Llamada finalizada';
+        badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-700';
+      }
+    }
+
+    function endVoiceCall(goHome = false) {
+      stopVoiceCallSilent();
+      if (goHome) {
+        showSection('home');
+      }
+    }
+
+    function saveVoiceOrderNow() {
+      if (!voiceDraft.items.length) {
+        showToast('Añade al menos una tarta antes de guardar el pedido', 'warn');
+        return;
+      }
+      const saved = upsertCustomerAndOrder({
+        source: 'Agente Telefónico',
+        customerName: voiceDraft.name || 'Cliente Telefónico',
+        dni: voiceDraft.dni || 'SIN-DNI',
+        phone: voiceDraft.phone || 'Sin teléfono',
+        email: voiceDraft.email || '',
+        deliveryType: voiceDraft.deliveryType || 'Recogida en tienda',
+        address: voiceDraft.address || '',
+        datetime: voiceDraft.datetime || 'Por concretar',
+        payment: voiceDraft.payment || 'Efectivo',
+        items: [...voiceDraft.items],
+        total: getVoiceTotal()
+      });
+
+      showToast(`Pedido ${saved.id} y cliente guardados en el obrador`, 'success');
+      speakAgentReply(`¡Listo! He guardado tu pedido ${saved.id} y tu ficha de cliente en el obrador. Muchas gracias por llamar a ${appState.businessName}.`, () => {
+        endVoiceCall(true);
+      });
+    }
+
+    function buildOrderEmailPayload(orderLike) {
+      const toEmail = (orderLike.email && orderLike.email.includes('@')) ? orderLike.email.trim() : '';
+      const cakesLine = (orderLike.items || [])
+        .map(i => `- ${i.qty}x ${i.name} (${formatEuro(i.price * i.qty)})`)
+        .join('\n');
+      const subject = `Pedido ${orderLike.id || 'Nuevo'} — ${appState.businessName}`;
+      const body = [
+        `Hola ${orderLike.customerName || 'cliente'},`,
+        ``,
+        `Resumen de tu pedido en ${appState.businessName}:`,
+        cakesLine || '(Sin tartas)',
+        ``,
+        `DNI: ${orderLike.dni || '—'}`,
+        `Teléfono: ${orderLike.phone || '—'}`,
+        `Entrega: ${orderLike.deliveryType || 'Recogida en tienda'}${orderLike.address ? ' — ' + orderLike.address : ''}`,
+        `Fecha y hora: ${orderLike.datetime || '—'}`,
+        `Forma de pago: ${orderLike.payment || 'Efectivo'}`,
+        `Total: ${formatEuro(orderLike.total || 0)}`
+      ].join('\n');
+      return { toEmail, subject, body };
+    }
+
+    function openVoiceOrderEmail() {
+      const draftOrder = {
+        id: 'BORRADOR',
+        customerName: voiceDraft.name,
+        dni: voiceDraft.dni,
+        phone: voiceDraft.phone,
+        email: voiceDraft.email,
+        deliveryType: voiceDraft.deliveryType,
+        address: voiceDraft.address,
+        datetime: voiceDraft.datetime,
+        payment: voiceDraft.payment,
+        items: voiceDraft.items,
+        total: getVoiceTotal()
+      };
+      const { toEmail, subject, body } = buildOrderEmailPayload(draftOrder);
+      if (!toEmail) {
+        showToast('Aún no hay un correo válido anotado. Pulsa ✏️ Corregir en Correo.', 'warn');
+        return;
+      }
+      window.location.href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function openOrderEmail(orderId) {
+      const order = appState.orders.find(o => o.id === orderId);
+      if (!order) return;
+      const { toEmail, subject, body } = buildOrderEmailPayload(order);
+      if (!toEmail) {
+        showToast('Este pedido no tiene un correo electrónico válido guardado', 'warn');
+        return;
+      }
+      window.location.href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    /* ---------------- APP OBRADOR ---------------- */
+    function setOwnerAuthenticated(loggedIn) {
+      appState.ownerLoggedIn = loggedIn;
+      document.getElementById('owner-login-card').classList.toggle('hidden', loggedIn);
+      document.getElementById('owner-dashboard').classList.toggle('hidden', !loggedIn);
+      document.getElementById('btn-owner-logout').classList.toggle('hidden', !loggedIn);
+      if (loggedIn) {
+        renderOwnerDashboard();
+      }
+    }
+
+    function toggleOrderStatus(orderId) {
+      const order = appState.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = order.status === 'Entregado' ? 'Pendiente' : 'Entregado';
+      saveState();
+      renderOwnerDashboard();
+      showToast(`Pedido ${order.id} marcado como ${order.status}`, 'success');
+    }
+
+    function renderOwnerDashboard() {
+      const ordersWrap = document.getElementById('owner-tab-orders');
+      const customersWrap = document.getElementById('owner-tab-customers');
+      const catalogWrap = document.getElementById('owner-tab-catalog');
+      if (!ordersWrap) return;
+
+      if (!appState.orders.length) {
+        ordersWrap.innerHTML = `<div class="bg-white rounded-3xl border border-stone-200 p-6 text-sm text-stone-500">No hay pedidos registrados todavía.</div>`;
+      } else {
+        ordersWrap.innerHTML = appState.orders.map(order => {
+          const isDone = order.status === 'Entregado';
+          return `
+            <div class="bg-white rounded-3xl border border-stone-200 p-5 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-stone-900">${order.id}</span>
+                  <span class="ml-2 text-xs px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-800 font-semibold">${order.source}</span>
+                  <span class="ml-2 text-xs text-stone-400">${order.createdAt}</span>
+                </div>
+                <span class="text-xs font-bold px-3 py-1 rounded-full ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                  ${order.status}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs text-stone-700 bg-stone-50 p-3 rounded-2xl">
+                <div><strong>Cliente:</strong> ${order.customerName} (${order.dni})</div>
+                <div><strong>Teléfono:</strong> ${order.phone || '—'}</div>
+                <div><strong>Correo:</strong> ${order.email || '—'}</div>
+                <div><strong>Pago:</strong> ${order.payment}</div>
+                <div><strong>Entrega:</strong> ${order.deliveryType}${order.address ? ' — ' + order.address : ''}</div>
+                <div><strong>Fecha/Hora:</strong> ${order.datetime || '—'}</div>
+              </div>
+
+              <div class="text-sm text-stone-800 space-y-1">
+                ${(order.items || []).map(i => `<div>• ${i.qty}x ${i.name} (${formatEuro(i.price * i.qty)})</div>`).join('')}
+                ${order.notes ? `<p class="text-xs text-stone-500 italic">Nota: ${order.notes}</p>` : ''}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between border-t border-stone-100 pt-3 gap-2">
+                <span class="font-extrabold text-stone-900 text-base">Total: ${formatEuro(order.total)}</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="openOrderEmail('${order.id}')" class="px-3 py-1.5 rounded-xl bg-brand-100 hover:bg-brand-200 text-brand-900 text-xs font-bold cursor-pointer">
+                    ✉️ Correo
+                  </button>
+                  <button type="button" onclick="toggleOrderStatus('${order.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${isDone ? 'bg-stone-200 text-stone-800' : 'bg-emerald-600 text-white hover:bg-emerald-700'}">
+                    ${isDone ? 'Marcar Pendiente' : '✓ Marcar Entregado'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (!appState.customers.length) {
+        customersWrap.innerHTML = `<div class="bg-white rounded-3xl border border-stone-200 p-6 text-sm text-stone-500">Aún no hay fichas de clientes guardadas.</div>`;
+      } else {
+        customersWrap.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${appState.customers.map(c => `
+              <div class="bg-white rounded-3xl border border-stone-200 p-5 shadow-sm space-y-1.5 text-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-stone-900">${c.name}</span>
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700">${c.dni}</span>
+                </div>
+                <p class="text-xs text-stone-600"><strong>Teléfono:</strong> ${c.phone || '—'} · <strong>Correo:</strong> ${c.email || '—'}</p>
+                <p class="text-xs text-stone-600"><strong>Entrega habitual:</strong> ${c.deliveryType || 'Recogida en tienda'}${c.address ? ' — ' + c.address : ''}</p>
+                <p class="text-xs text-stone-600"><strong>Pago habitual:</strong> ${c.payment || 'Efectivo'}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      catalogWrap.innerHTML = `
+        <div class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
+          <h3 class="font-bold text-lg text-stone-900">Datos del obrador</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">Nombre comercial</label>
+              <input id="cfg-business-name" type="text" value="${appState.businessName}" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">Subtítulo</label>
+              <input id="cfg-business-subtitle" type="text" value="${appState.businessSubtitle}" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm" />
+            </div>
+          </div>
+          <button type="button" id="btn-save-branding" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold cursor-pointer">
+            Guardar nombre del obrador
+          </button>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
+          <h3 class="font-bold text-lg text-stone-900">Añadir tarta o dulce a la carta</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="new-prod-name" type="text" placeholder="Nombre de la tarta" class="rounded-xl border border-stone-300 px-3.5 py-2 text-sm" />
+            <input id="new-prod-price" type="number" step="0.50" min="1" placeholder="Precio (€)" class="rounded-xl border border-stone-300 px-3.5 py-2 text-sm" />
+            <input id="new-prod-desc" type="text" placeholder="Descripción breve" class="rounded-xl border border-stone-300 px-3.5 py-2 text-sm" />
+          </div>
+          <button type="button" id="btn-add-catalog-prod" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+            + Añadir a la carta
+          </button>
+        </div>
+      `;
+
+      document.getElementById('btn-save-branding')?.addEventListener('click', () => {
+        appState.businessName = document.getElementById('cfg-business-name').value.trim() || 'SWEET PADI';
+        appState.businessSubtitle = document.getElementById('cfg-business-subtitle').value.trim() || 'Pastelería Artesanal';
+        saveState();
+        renderBranding();
+        showToast('Datos del obrador guardados', 'success');
+      });
+
+      document.getElementById('btn-add-catalog-prod')?.addEventListener('click', () => {
+        const name = document.getElementById('new-prod-name').value.trim();
+        const price = parseFloat(document.getElementById('new-prod-price').value);
+        const desc = document.getElementById('new-prod-desc').value.trim();
+        if (!name || isNaN(price) || price <= 0) {
+          showToast('Indica un nombre y un precio válido', 'warn');
+          return;
+        }
+        appState.catalog.push({
+          id: 'prod-' + Date.now(),
+          name,
+          price,
+          desc: desc || 'Elaboración artesanal del obrador.',
+          img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80'
+        });
+        saveState();
+        renderHomeCatalog();
+        renderWebProductSelect();
+        showToast(`${name} añadida a la carta`, 'success');
+      });
+    }
+
+    /* ---------------- INICIALIZACIÓN DE EVENTOS ---------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBranding();
+      renderHomeCatalog();
+      renderWebProductSelect();
+      renderWebCart();
+      renderVoiceSummary();
+      renderOwnerDashboard();
+      showSection('home');
+
+      document.getElementById('brand-home-btn').addEventListener('click', () => showSection('home'));
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => showSection(btn.getAttribute('data-nav')));
+      });
+
+      document.getElementById('cta-web-order').addEventListener('click', () => showSection('web-order'));
+      document.getElementById('cta-voice-agent').addEventListener('click', () => showSection('voice-agent'));
+      document.getElementById('cta-owner-app').addEventListener('click', () => showSection('owner-app'));
+
+      // Pedido Web
+      document.getElementById('btn-web-add-item').addEventListener('click', () => {
+        const prodId = document.getElementById('web-product-select').value;
+        const qty = document.getElementById('web-product-qty').value;
+        addWebItem(prodId, qty);
+        showToast('Añadido al pedido', 'success');
+      });
+
+      document.getElementById('web-delivery-type').addEventListener('change', (e) => {
+        document.getElementById('web-address-wrap').classList.toggle('hidden', e.target.value !== 'Envío a domicilio');
+        renderWebCart();
+      });
+
+      document.getElementById('btn-web-lookup-dni').addEventListener('click', () => {
+        const dniVal = normalizeDni(document.getElementById('web-dni').value);
+        const found = appState.customers.find(c => normalizeDni(c.dni) === dniVal);
+        if (!found) {
+          showToast('No hay cliente previo con ese DNI; puedes rellenarlo ahora', 'info');
+          return;
+        }
+        document.getElementById('web-name').value = found.name || '';
+        document.getElementById('web-phone').value = found.phone || '';
+        document.getElementById('web-email').value = found.email || '';
+        document.getElementById('web-delivery-type').value = found.deliveryType || 'Recogida en tienda';
+        document.getElementById('web-address-wrap').classList.toggle('hidden', found.deliveryType !== 'Envío a domicilio');
+        document.getElementById('web-address').value = found.address || '';
+        document.getElementById('web-payment').value = found.payment || 'Efectivo';
+        renderWebCart();
+        showToast(`Datos cargados de ${found.name}`, 'success');
+      });
+
+      document.getElementById('web-order-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!webCart.length) {
+          showToast('Añade al menos una tarta antes de enviar el pedido', 'warn');
+          return;
+        }
+        const deliveryType = document.getElementById('web-delivery-type').value;
+        const deliveryCost = deliveryType === 'Envío a domicilio' ? 4.50 : 0;
+        const subtotal = webCart.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+        const saved = upsertCustomerAndOrder({
+          source: 'Web',
+          customerName: document.getElementById('web-name').value.trim(),
+          dni: document.getElementById('web-dni').value.trim(),
+          phone: document.getElementById('web-phone').value.trim(),
+          email: document.getElementById('web-email').value.trim(),
+          deliveryType,
+          address: deliveryType === 'Envío a domicilio' ? document.getElementById('web-address').value.trim() : '',
+          datetime: document.getElementById('web-datetime').value.trim(),
+          payment: document.getElementById('web-payment').value,
+          notes: document.getElementById('web-notes').value.trim(),
+          items: [...webCart],
+          total: subtotal + deliveryCost
+        });
+
+        webCart = [];
+        renderWebCart();
+        e.target.reset();
+        document.getElementById('web-address-wrap').classList.add('hidden');
+        showToast(`Pedido ${saved.id} enviado al obrador`, 'success');
+      });
+
+      // Agente Telefónico
+      document.getElementById('btn-toggle-call').addEventListener('click', () => {
+        if (!callActive) {
+          startVoiceCall(true);
+        } else {
+          endVoiceCall(false);
+        }
+      });
+
+      document.getElementById('btn-voice-hangup').addEventListener('click', () => endVoiceCall(false));
+      document.getElementById('btn-voice-exit-top').addEventListener('click', () => endVoiceCall(true));
+
+      document.getElementById('btn-voice-listen-again').addEventListener('click', () => {
+        if (lastSpokenText) {
+          speakAgentReply(lastSpokenText);
+        }
+      });
+
+      document.getElementById('btn-voice-read-menu').addEventListener('click', () => {
+        const txt = appState.catalog.map(c => `${c.name} a ${formatEuro(c.price)}`).join(', ');
+        speakAgentReply(`Nuestra carta incluye: ${txt}.`);
+      });
+
+      document.getElementById('btn-voice-send-text').addEventListener('click', () => {
+        const input = document.getElementById('voice-fallback-input');
+        const val = input.value.trim();
+        if (!val) return;
+        if (!callActive) {
+          startVoiceCall(true);
+          return;
+        }
+        input.value = '';
+        handleIncomingUtterance(val);
+      });
+
+      document.getElementById('voice-fallback-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('btn-voice-send-text').click();
+        }
+      });
+
+      document.getElementById('btn-voice-save-now').addEventListener('click', saveVoiceOrderNow);
+      document.getElementById('btn-voice-send-email').addEventListener('click', openVoiceOrderEmail);
+
+      // App Obrador
+      document.getElementById('owner-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('owner-email').value.trim().toLowerCase();
+        const pass = document.getElementById('owner-password').value;
+        if (email === OWNER_CREDS.email && pass === OWNER_CREDS.password) {
+          setOwnerAuthenticated(true);
+          showToast('Bienvenido al panel del obrador', 'success');
+        } else {
+          showToast('Credenciales incorrectas', 'error');
+        }
+      });
+
+      document.getElementById('btn-owner-logout').addEventListener('click', () => {
+        setOwnerAuthenticated(false);
+        showToast('Sesión cerrada', 'info');
+      });
+
+      document.querySelectorAll('.owner-tab').forEach(tabBtn => {
+        tabBtn.addEventListener('click', () => {
+          const target = tabBtn.getAttribute('data-owner-tab');
+          document.querySelectorAll('.owner-tab').forEach(b => {
+            const active = b.getAttribute('data-owner-tab') === target;
+            b.className = `owner-tab px-4 py-2 rounded-xl text-sm font-bold cursor-pointer ${active ? 'bg-brand-700 text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200'}`;
+          });
+          ['orders', 'customers', 'catalog'].forEach(name => {
+            document.getElementById('owner-tab-' + name).classList.toggle('hidden', name !== target);
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
